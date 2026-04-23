@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleAppV2.StoryViewerPage"
+             Title="Story Viewer"
+             BackgroundColor="Black">
+
+    <Grid>
+        <Image Source="{Binding SafeStoryImagePath}"
+               Aspect="AspectFill"/>
+
+        <VerticalStackLayout Padding="20" VerticalOptions="Start" Spacing="8">
+            <Label Text="{Binding Author}"
+                   TextColor="White"
+                   FontSize="22"
+                   FontAttributes="Bold"/>
+            <Label Text="{Binding Caption}"
+                   TextColor="White"
+                   FontSize="16"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SampleAppV2"
+             x:Class="SampleAppV2.SocialFeedDetailPage"
+             Title="Post Details"
+             BackgroundColor="#F0F2F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="14" Spacing="12">
+
+            <!-- Post Card -->
+            <Border BackgroundColor="White"
+                    Stroke="#E4E6EB"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="14">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="56,*" ColumnSpacing="12">
+                        <Border WidthRequest="56"
+                                HeightRequest="56"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 28"
+                                BackgroundColor="#E9EEF6">
+                            <Image Source="{Binding SelectedPost.SafeAvatarPath}"
+                                   Aspect="AspectFill"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding SelectedPost.Author}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"/>
+                            <Label Text="{Binding SelectedPost.PublishedDateDisplay}"
+                                   FontSize="12"
+                                   TextColor="Gray"/>
+                            <Label Text="{Binding SelectedPost.VisibilityDisplay}"
+                                   FontSize="12"
+                                   TextColor="Gray"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="{Binding SelectedPost.Caption}"
+                           FontSize="16"/>
+
+                    <Image Source="{Binding SelectedPost.PostImagePath}"
+                           Aspect="AspectFill"
+                           HeightRequest="260"
+                           IsVisible="{Binding SelectedPost.HasPostImage}"/>
+
+                    <!-- Engagement row with selected reaction emoji on the right -->
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="10">
+                        <Label Text="{Binding SelectedPost.EngagementText}"
+                               FontSize="13"
+                               TextColor="Gray"
+                               VerticalOptions="Center"/>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding SelectedPost.UserReaction}"
+                               FontSize="16"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Actions -->
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+                        <Button Text="{Binding SelectedPost.ReactionButtonText}"
+                                Clicked="OnReactionClicked"
+                                BackgroundColor="#E4E6EB"
+                                TextColor="#050505"/>
+
+                        <Button Grid.Column="1"
+                                Text="Comment"
+                                Clicked="OnAddCommentTapped"
+                                BackgroundColor="#E4E6EB"
+                                TextColor="#050505"/>
+
+                        <Button Grid.Column="2"
+                                Text="Share"
+                                Clicked="OnShareClicked"
+                                BackgroundColor="#E4E6EB"
+                                TextColor="#050505"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Add Comment -->
+            <Border BackgroundColor="White"
+                    Stroke="#E4E6EB"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="14">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Comment as Jade Lisondra"
+                           FontAttributes="Bold"
+                           FontSize="14"/>
+
+                    <Editor x:Name="CommentEditor"
+                            Placeholder="Write a comment..."
+                            AutoSize="TextChanges"
+                            HeightRequest="100"
+                            BackgroundColor="#F7F7F7"/>
+
+                    <Button Text="Post Comment"
+                            Clicked="PostComment_Clicked"
+                            BackgroundColor="#1877F2"
+                            TextColor="White"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Comments -->
+            <Border BackgroundColor="White"
+                    Stroke="#E4E6EB"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="14">
+
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Comments"
+                           FontAttributes="Bold"
+                           FontSize="18"/>
+
+                    <CollectionView ItemsSource="{Binding Comments}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="local:Comment">
+                                <Grid ColumnDefinitions="42,*"
+                                      ColumnSpacing="10"
+                                      Padding="0,8">
+                                    <Border WidthRequest="42"
+                                            HeightRequest="42"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 21"
+                                            BackgroundColor="#E9EEF6">
+                                        <Image Source="{Binding SafeAvatarPath}"
+                                               Aspect="AspectFill"/>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="2">
+                                        <Label Text="{Binding Author}"
+                                               FontAttributes="Bold"/>
+                                        <Label Text="{Binding Message}"/>
+                                        <Label Text="{Binding CreatedAtDisplay}"
+                                               FontSize="11"
+                                               TextColor="#65676B"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="No comments yet."
+                           IsVisible="{Binding IsCommentEmpty}"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

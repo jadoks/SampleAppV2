@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleAppV2.ReactionPopup"
+             Title="Choose Reaction"
+             BackgroundColor="#F0F2F5">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <Label Text="Choose Reaction"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <Grid ColumnDefinitions="*,*,*,*"
+              RowDefinitions="Auto,Auto"
+              ColumnSpacing="10"
+              RowSpacing="10">
+            <Button Text="👍" Clicked="Reaction_Clicked"/>
+            <Button Grid.Column="1" Text="❤️" Clicked="Reaction_Clicked"/>
+            <Button Grid.Column="2" Text="🥰" Clicked="Reaction_Clicked"/>
+            <Button Grid.Column="3" Text="😂" Clicked="Reaction_Clicked"/>
+
+            <Button Grid.Row="1" Text="😮" Clicked="Reaction_Clicked"/>
+            <Button Grid.Row="1" Grid.Column="1" Text="😢" Clicked="Reaction_Clicked"/>
+            <Button Grid.Row="1" Grid.Column="2" Text="😡" Clicked="Reaction_Clicked"/>
+        </Grid>
+
+        <Button x:Name="RemoveButton"
+                Text="Remove Reaction"
+                BackgroundColor="#DDDDDD"
+                Clicked="Remove_Clicked"
+                IsVisible="False"/>
+
+        <Button Text="Close"
+                Clicked="Close_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>

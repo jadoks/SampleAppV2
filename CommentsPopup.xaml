@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SampleAppV2"
+             x:Class="SampleAppV2.CommentsPopup"
+             Title="Comments"
+             BackgroundColor="#F0F2F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Comments"
+                   FontSize="18"
+                   FontAttributes="Bold" />
+
+            <CollectionView x:Name="CommentsCollection"
+                            HeightRequest="280">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Comment">
+                        <Grid ColumnDefinitions="42,*"
+                              ColumnSpacing="10"
+                              Padding="0,8">
+                            <Border WidthRequest="42"
+                                    HeightRequest="42"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 21"
+                                    BackgroundColor="#E9EEF6">
+                                <Image Source="{Binding SafeAvatarPath}"
+                                       Aspect="AspectFill"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Author}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Message}" />
+                                <Label Text="{Binding CreatedAtDisplay}"
+                                       FontSize="11"
+                                       TextColor="#65676B"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Comment as Jade Lisondra"
+                   FontAttributes="Bold" />
+
+            <Editor x:Name="CommentEditor"
+                    Placeholder="Write a comment..."
+                    AutoSize="TextChanges"
+                    HeightRequest="90" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Close"
+                        Clicked="Close_Clicked" />
+                <Button Grid.Column="1"
+                        Text="Send"
+                        BackgroundColor="#1877F2"
+                        TextColor="White"
+                        Clicked="Send_Clicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

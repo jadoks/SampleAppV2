@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleAppV2.CreatePostModalPage"
+             Title="Create Post"
+             BackgroundColor="#F0F2F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Border BackgroundColor="White"
+                    Stroke="#E4E6EB"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+                <Grid ColumnDefinitions="60,*" ColumnSpacing="12">
+
+                    <Border WidthRequest="56"
+                            HeightRequest="56"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            BackgroundColor="#E9EEF6">
+                        <Image x:Name="AvatarImage"
+                               Source="dotnet_bot.png"
+                               Aspect="AspectFill"/>
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Jade Lisondra"
+                               FontAttributes="Bold"
+                               FontSize="18" />
+
+                        <Picker x:Name="VisibilityPicker"
+                                Title="Select visibility">
+                            <Picker.Items>
+                                <x:String>Public</x:String>
+                                <x:String>Friends</x:String>
+                                <x:String>Private</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Editor x:Name="CaptionEditor"
+                    Placeholder="What's on your mind?"
+                    AutoSize="TextChanges"
+                    HeightRequest="180"
+                    BackgroundColor="White" />
+
+            <Button Text="Add Post Photo"
+                    Clicked="ChoosePostPhoto_Clicked" />
+
+            <Image x:Name="PostPreviewImage"
+                   HeightRequest="220"
+                   Aspect="AspectFill"
+                   IsVisible="False" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Cancel"
+                        Clicked="Cancel_Clicked" />
+
+                <Button Grid.Column="1"
+                        Text="Post"
+                        BackgroundColor="#1877F2"
+                        TextColor="White"
+                        Clicked="SavePost_Clicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

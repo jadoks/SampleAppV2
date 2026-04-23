@@ -1,14 +1,15 @@
-﻿using SampleAppV2;
-using System.Threading.Tasks;
-
-namespace SampleAppV2
+﻿namespace SampleAppV2
 {
     public partial class MainPage : ContentPage
     {
+        private readonly SocialFeedDatabase _database;
+
         public List<Item> Items { get; set; }
-        public MainPage()
+
+        public MainPage(SocialFeedDatabase database)
         {
             InitializeComponent();
+            _database = database;
 
             Items = new List<Item>
             {
@@ -38,6 +39,7 @@ namespace SampleAppV2
         {
             await Navigation.PushAsync(new CollectionViewPage());
         }
+
         private async void CollectionView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var selectedItem = e.CurrentSelection.FirstOrDefault() as Item;
@@ -50,7 +52,7 @@ namespace SampleAppV2
 
         private async void Button_Clicked_1(object sender, EventArgs e)
         {
-            await Navigation.PushAsync(new SocialFeedPage());
+            await Navigation.PushAsync(new SocialFeedPage(_database));
         }
     }
 }

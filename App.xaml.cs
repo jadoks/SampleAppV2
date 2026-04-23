@@ -1,15 +1,17 @@
-﻿namespace SampleAppV2
-{
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+﻿namespace SampleAppV2;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+public partial class App : Application
+{
+    private readonly MainPage _mainPage;
+
+    public App(MainPage mainPage)
+    {
+        InitializeComponent();
+        _mainPage = mainPage;
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(new NavigationPage(_mainPage));
     }
 }
